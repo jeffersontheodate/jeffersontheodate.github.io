@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Play Kickball | Jefferson Theodate</title>
+  <meta name="description" content="Kickball, a goal-scoring browser game made in Unity by Jefferson Theodate.">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;700&display=swap">
+  <style>
+    body { margin: 0; background: #1b1b1b; color: #fff; font: 16px/1.6 "Open Sans", sans-serif; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+    a { color: #fff; font-weight: 700; }
+    h1 { font: 700 1.6rem Montserrat, sans-serif; letter-spacing: .15em; text-transform: uppercase; margin: 24px 0 16px; }
+    .stage { position: relative; aspect-ratio: 960 / 600; background: #000; }
+    canvas { width: 100%; height: 100%; display: block; }
+    #status { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 16px; text-align: center; background: #000; }
+    #status[hidden] { display: none; }
+    button { font: 700 1rem Montserrat, sans-serif; padding: 14px 28px; border: 0; background: #fff; color: #000; cursor: pointer; }
+    progress { width: 240px; }
+    :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 24px; }
+    dt { font-weight: 700; } dd { margin: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../index.html#portfolio">Back to portfolio</a>
+    <h1>Kickball</h1>
+    <div class="stage">
+      <canvas id="unity-canvas" width="960" height="600" tabindex="-1"></canvas>
+      <div id="status">
+        <button id="start" type="button">Start game</button>
+        <span id="message">23 MB download. You need a mouse and keyboard to play.</span>
+        <progress id="bar" max="1" value="0" hidden></progress>
+      </div>
+    </div>
+    <h2>Controls</h2>
+    <dl>
+      <dt>Place the ball</dt><dd>Click the grass near the front of the goal</dd>
+      <dt>Lock your aim</dt><dd>F</dd>
+      <dt>Charge and shoot</dt><dd>Hold Space, then release</dd>
+      <dt>Keeper speed</dt><dd>Slider, bottom left</dd>
+    </dl>
+  </main>
+  <script src="kickball.loader.js"></script>
+  <script>
+    // The game only downloads after the visitor clicks Start.
+    const status = document.getElementById("status");
+    const message = document.getElementById("message");
+    const bar = document.getElementById("bar");
+    const start = document.getElementById("start");
+    start.addEventListener("click", () => {
+      start.hidden = true;
+      bar.hidden = false;
+      message.textContent = "Loading the game";
+      createUnityInstance(document.getElementById("unity-canvas"), {
+        dataUrl: "kickball.data.unityweb",
+        frameworkUrl: "kickball.framework.js.unityweb",
+        codeUrl: "kickball.wasm.unityweb",
+        companyName: "DefaultCompany",
+        productName: "Kickball",
+        productVersion: "0.1.0"
+      }, (p) => { bar.value = p; })
+        .then(() => { status.hidden = true; })
+        .catch(() => {
+          bar.hidden = true;
+          message.textContent = "The game could not load. Refresh the page, or try Chrome on a computer.";
+        });
+    });
+  </script>
+</body>
+</html>
