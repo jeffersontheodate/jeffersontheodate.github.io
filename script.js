@@ -2,7 +2,7 @@
 // While FORM_URL is empty, Submit opens the visitor's email app with the message filled in.
 // To receive messages directly, create a form at https://formspree.io and paste its URL here.
 const FORM_URL = "";
-const MY_EMAIL = "theodate023@gmail.com";
+const MY_EMAIL = "hello@jeffersontheodate.dev";
 
 // ===== Menu =====
 const bar = document.getElementById("bar");
